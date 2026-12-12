@@ -1,0 +1,9 @@
+{% for note in note_list %}
+  <p>{{ note.text_field }}</p>
+{% endfor %}
+
+<form action="{% url 'polls:add_note' %}" method="post">
+{% csrf_token %}
+<textarea name="text_field"></textarea>
+<input type="submit" value="Save">
+</form>
