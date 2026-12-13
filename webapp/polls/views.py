@@ -71,7 +71,12 @@ class NoteDetailView(LoginRequiredMixin, generic.DetailView):
 @login_required
 def search(request):
     query = request.GET.get('query', '')
-    results = Question.objects.filter(question_text__icontains=query)
+
+    results = Question.objects.raw(f"SELECT * FROM polls_question WHERE question_text LIKE '%{query}%' ") # Flaw 3
+
+    # Flaw 3 fix:
+    # results = Question.objects.filter(question_text__icontains=query)
+
     return render(request, 'polls/search.html', {
             'query': query,
             'results': results
