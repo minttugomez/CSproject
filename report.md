@@ -1,6 +1,6 @@
 LINK: https://github.com/minttugomez/CSproject
 
-For installation instructions, look for README.md
+Installation instructions at https://github.com/minttugomez/CSproject/blob/main/README.md
 
 FLAW 1:
 A01:2021 Broken Access Control
