@@ -12,4 +12,5 @@ urlpatterns = [
     path('notes/add/', views.note, name='add_note'),
     path('notes/<int:pk>/', views.NoteDetailView.as_view(), name='note_detail'),
     path('search/', views.search, name='search'),
+    path('logout/', views.logout_view, name='logout_view'),
 ]

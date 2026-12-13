@@ -1,6 +1,6 @@
 <p>Logged in as {{ user.username }}</p>
 
-<form action="{% url 'logout' %}" method="post">
+<form action="{% url 'polls:logout_view' %}" method="post">
 {% csrf_token %}
 <input type="submit" value="Log out">
 </form>

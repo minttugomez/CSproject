@@ -1,3 +1,4 @@
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import HttpResponseRedirect
@@ -81,3 +82,10 @@ def search(request):
             'query': query,
             'results': results
         })
+
+def logout_view(request):
+    return HttpResponseRedirect(reverse('login')) # Flaw 4
+
+    # Flaw 4 fix:
+    # logout(request)
+    # return HttpResponseRedirect(reverse('login'))
