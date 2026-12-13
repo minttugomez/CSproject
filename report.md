@@ -1,13 +1,18 @@
 LINK: https://github.com/minttugomez/CSproject
 
 Installation instructions at https://github.com/minttugomez/CSproject/blob/main/README.md
+
 Currently the application has no error handling for not found (404).
 
 FLAW 1:
 A01:2021 Broken Access Control
-exact source link pinpointing flaw 1...
+
+https://github.com/minttugomez/CSproject/blob/142d37217de532b855fd72d16b4661abd97db604/webapp/polls/views.py#L66
+
 description of flaw 1...
 how to fix it...
+
+- error page does not show who is logged in so needs to be explained in the essay
 
 FLAW 2:
 A02:2021 Cryptographic Failures
