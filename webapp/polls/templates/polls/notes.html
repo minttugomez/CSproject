@@ -1,3 +1,7 @@
+<a href="{% url 'polls:index' %}">Go to polls page</a>
+
+<h1>Notes</h1>
+
 {% for note in note_list %}
   <p>{{ note.text_field }}</p>
 {% endfor %}
@@ -6,4 +10,9 @@
 {% csrf_token %}
 <textarea name="text_field"></textarea>
 <input type="submit" value="Save">
+</form>
+
+<form action="{% url 'logout' %}" method="post">
+{% csrf_token %}
+<input type="submit" value="Log out">
 </form>
