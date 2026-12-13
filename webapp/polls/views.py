@@ -1,13 +1,18 @@
+import logging
+
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.signals import user_login_failed
+from django.dispatch import receiver
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views import generic
 
-from .models import Choice, Question, Note
+from .models import Choice, Note, Question
 
+logger = logging.getLogger(__name__)
 
 class IndexView(LoginRequiredMixin, generic.ListView):
     template_name = 'polls/index.html'
@@ -90,3 +95,12 @@ def logout_view(request):
     # Flaw 4 fix:
     # logout(request)
     # return HttpResponseRedirect(reverse('login'))
+
+# Flaw 5: Failed logins not logged
+
+# Flaw 5 fix:
+# @receiver(user_login_failed)
+# def log_failed_login(sender, credentials, request, **kwargs):
+    # username = credentials.get('username')
+    # ip = request.META.get('REMOTE_ADDR')
+    # logger.warning(f'Failed login for {username} at {ip}')
