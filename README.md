@@ -1,5 +1,9 @@
 # Cyber Security project
 
+## Security warning!
+This application is meant for cyber security testing and contains security flaws. 
+For your own safety, do not use this application for any other purposes!
+
 ## Installation instructions
 1. Install django
 ```bash
