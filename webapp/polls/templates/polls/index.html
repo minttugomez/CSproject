@@ -9,6 +9,11 @@
 
 <h1>Polls</h1>
 
+<form action="{% url 'polls:search' %}" method="get">
+<input type="text" name="query">
+<input type="submit" value="Search">
+</form>
+
 {% if latest_question_list %}
     <ul>
     {% for question in latest_question_list %}

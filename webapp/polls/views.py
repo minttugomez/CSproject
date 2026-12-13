@@ -67,4 +67,12 @@ class NoteDetailView(LoginRequiredMixin, generic.DetailView):
 
         # Flaw 1 fix:
         # return Note.objects.filter(user=self.request.user)
-    
+
+@login_required
+def search(request):
+    query = request.GET.get('query', '')
+    results = Question.objects.filter(question_text__icontains=query)
+    return render(request, 'polls/search.html', {
+            'query': query,
+            'results': results
+        })
