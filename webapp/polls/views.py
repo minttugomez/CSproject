@@ -62,5 +62,6 @@ class NoteDetailView(LoginRequiredMixin, generic.DetailView):
     template_name = 'polls/note_detail.html'
     def get_queryset(self):
         """Return all user's notes"""
-        return Note.objects.filter(user=self.request.user)
+        return Note.objects.all()
+        #return Note.objects.filter(user=self.request.user)
     

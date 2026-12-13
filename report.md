@@ -1,6 +1,7 @@
 LINK: https://github.com/minttugomez/CSproject
 
 Installation instructions at https://github.com/minttugomez/CSproject/blob/main/README.md
+Currently the application has no error handling for not found (404).
 
 FLAW 1:
 A01:2021 Broken Access Control
