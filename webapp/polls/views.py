@@ -84,6 +84,7 @@ def search(request):
         })
 
 def logout_view(request):
+
     return HttpResponseRedirect(reverse('login')) # Flaw 4
 
     # Flaw 4 fix:
