@@ -104,7 +104,8 @@ PASSWORD_HASHERS = [
   "django.contrib.auth.hashers.MD5PasswordHasher", # Flaw 2
 
   # Flaw 2 fix:
-  # "django.contrib.auth.hashers.PBKDF2PasswordHasher"
+  # "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+  # "django.contrib.auth.hashers.MD5PasswordHasher",
 ]
 
 
