@@ -90,7 +90,7 @@ def search(request):
 
 def logout_view(request):
 
-    return HttpResponseRedirect(reverse('login')) # Flaw 4
+    return HttpResponseRedirect(reverse('login')) # Flaw 4 (missing logout(request))
 
     # Flaw 4 fix:
     # logout(request)
