@@ -25,4 +25,4 @@ python manage.py createsuperuser
 ```bash
 python manage.py runserver
 ```
-7. Open http://127.0.0.1:8000/polls/ and log in. Notes can be found at /polls/notes/
+7. Open http://127.0.0.1:8000/polls/ and log in. Notes can be found at /polls/notes/ and new accounts can be created in /admin/ -> "Users" -> "Add user". Polls can be created through admin menu and found at /polls/
