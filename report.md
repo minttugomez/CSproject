@@ -2,10 +2,8 @@ LINK: https://github.com/minttugomez/CSproject
 
 Installation instructions at https://github.com/minttugomez/CSproject/blob/main/README.md
 
-Currently the application has no error handling for not found (404).
-
 FLAW 1:
-A01:2021 Broken Access Control
+A01:2021 Broken Access Control: Changing a number in the URL shows someone else's data.
 
 https://github.com/minttugomez/CSproject/blob/142d37217de532b855fd72d16b4661abd97db604/webapp/polls/views.py#L66
 
@@ -15,10 +13,15 @@ how to fix it...
 - error page does not show who is logged in so needs to be explained in the essay
 
 FLAW 2:
-A02:2021 Cryptographic Failures
+A02:2021 Cryptographic Failures: Passwords stored with a weak, outdated hash
+
 exact source link pinpointing flaw 2...
+
 description of flaw 2...
 how to fix it...
+
+- note that to fix the flaw, the insecure passwords need to be updated
+- if there is doubt that the passwords may have leaked, users should be informed to not use the same password in other apps either
 
 FLAW 3:
 A03:2021 Injection

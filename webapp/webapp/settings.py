@@ -100,6 +100,13 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+PASSWORD_HASHERS = [
+  "django.contrib.auth.hashers.MD5PasswordHasher", # Flaw 2
+
+  # Flaw 2 fix:
+  # "django.contrib.auth.hashers.PBKDF2PasswordHasher"
+]
+
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
