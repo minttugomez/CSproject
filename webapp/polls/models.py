@@ -26,4 +26,5 @@ class Choice(models.Model):
 
 class Note(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
+    title = models.CharField(max_length=50)
     text_field = models.TextField(max_length=300)

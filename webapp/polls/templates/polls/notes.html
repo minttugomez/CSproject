@@ -1,18 +1,24 @@
+<p>Logged in as {{ user.username }}</p>
+
+<form action="{% url 'logout' %}" method="post">
+{% csrf_token %}
+<input type="submit" value="Log out">
+</form>
+
 <a href="{% url 'polls:index' %}">Go to polls page</a>
 
 <h1>Notes</h1>
 
 {% for note in note_list %}
-  <p>{{ note.text_field }}</p>
+  <p><a href="{% url 'polls:note_detail' note.id %}">{{ note.title }}</a></p>
 {% endfor %}
 
+<h2>New note</h2>
 <form action="{% url 'polls:add_note' %}" method="post">
 {% csrf_token %}
-<textarea name="text_field"></textarea>
+<p>Title:</p>
+<p><input type="text" name="title"></p>
+<p>Text:</p>
+<p><textarea name="text_field"></textarea></p>
 <input type="submit" value="Save">
-</form>
-
-<form action="{% url 'logout' %}" method="post">
-{% csrf_token %}
-<input type="submit" value="Log out">
 </form>

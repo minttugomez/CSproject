@@ -53,7 +53,14 @@ class NotesView(LoginRequiredMixin, generic.ListView):
 
 @login_required
 def note(request):
-    note = Note(user=request.user, text_field=request.POST['text_field'])
+    note = Note(user=request.user, title=request.POST['title'], text_field=request.POST['text_field'])
     note.save()
     return HttpResponseRedirect(reverse('polls:notes'))
+
+class NoteDetailView(LoginRequiredMixin, generic.DetailView):
+    model = Note
+    template_name = 'polls/note_detail.html'
+    def get_queryset(self):
+        """Return all user's notes"""
+        return Note.objects.filter(user=self.request.user)
     
